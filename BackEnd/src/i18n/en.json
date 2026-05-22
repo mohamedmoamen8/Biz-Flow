@@ -1,0 +1,11 @@
+{
+  "unauthorized": "Unauthorized",
+  "invalidToken": "Invalid or expired token",
+  "notFound": "Not found",
+  "projectNotFound": "Project not found",
+  "invalidId": "Invalid id",
+  "serverError": "Server error",
+  "invalidCredentials": "Invalid email or password",
+  "emailExists": "Email already registered",
+  "phoneExists": "Phone number already registered"
+}

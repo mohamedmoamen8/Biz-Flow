@@ -1,0 +1,29 @@
+{
+  "category": "cafe",
+  "location": "Nasr City, Cairo",
+  "competitors": 12,
+  "averageRating": 4.1,
+  "reviewSentimentScore": 72,
+  "rentEstimateMonthly": 18500,
+  "riskLevel": "Medium",
+  "businessScore": 67,
+  "recommendationTier": "Moderate",
+  "placesSource": "mock",
+  "subScores": {
+    "demandScore": 68,
+    "competitionScore": 55,
+    "rentAffordabilityScore": 62,
+    "reviewSentimentScore": 72
+  },
+  "ai": {
+    "overallSentimentScore": 72,
+    "strengths": ["Strong evening foot traffic", "Upscale coffee demand", "Loyalty-friendly neighborhood"],
+    "weaknesses": ["Parking friction", "Price sensitivity in lunch", "Staffing churn"],
+    "marketOpportunity": "Differentiate on speed and workspace-friendly seating.",
+    "riskLevel": "Medium",
+    "finalRecommendation": "Careful",
+    "advice": "Start lean: validate weekday lunch demand before signing long rent.",
+    "profitOutlookSummary": "Margins are workable if rent stays near estimate and you hit weekday lunch volume; watch COGS on beverages.",
+    "estimatedMonthlyProfit": 14200
+  }
+}

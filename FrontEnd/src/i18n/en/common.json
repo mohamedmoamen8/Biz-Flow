@@ -1,0 +1,20 @@
+{
+  "nav.dashboard": "Dashboard",
+  "nav.wizard": "Business Wizard",
+  "nav.chat": "AI Assistant",
+  "toggle.lang": "AR",
+  "toggle.language": "Language",
+  "toggle.theme": "Theme",
+  "lang.en": "English",
+  "lang.ar": "Arabic",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "auth.login": "Log in",
+  "auth.register": "Register",
+  "auth.logout": "Log out",
+  "common.back": "Back",
+  "common.save": "Save",
+  "common.loading": "Loading...",
+  "landing.subtitle": "AI-powered business planning",
+  "nav.projects": "My Projects"
+}

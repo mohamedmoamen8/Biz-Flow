@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 45% 98%;
+    --foreground: 224 30% 14%;
+    --border: 225 28% 86%;
+    --surface: 0 0% 100%;
+    --surface-muted: 225 35% 97%;
+    --ring: 228 92% 60%;
+    --shadow-color: 219 84% 45%;
+    --gradient-a: rgba(59, 130, 246, 0.16);
+    --gradient-b: rgba(168, 85, 247, 0.12);
+    --gradient-c: rgba(14, 165, 233, 0.1);
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --border: 240 6% 18%;
+    --surface: 240 10% 7%;
+    --surface-muted: 240 10% 10%;
+    --ring: 228 92% 60%;
+    --shadow-color: 219 84% 55%;
+    --gradient-a: rgba(59, 130, 246, 0.15);
+    --gradient-b: rgba(168, 85, 247, 0.12);
+    --gradient-c: rgba(249, 115, 22, 0.08);
+  }
+  body {
+    @apply min-h-screen antialiased;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    background-image:
+      radial-gradient(ellipse 90% 60% at 50% -20%, var(--gradient-a), transparent 68%),
+      radial-gradient(ellipse 70% 45% at 100% 0%, var(--gradient-b), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, var(--gradient-c), transparent 72%);
+  }
+  #root {
+    @apply min-h-screen w-full max-w-none;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsla(var(--surface), 0.74);
+    border: 1px solid hsla(var(--border), 0.72);
+    box-shadow:
+      0 14px 34px -18px hsla(var(--shadow-color), 0.35),
+      0 8px 22px -16px rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(18px);
+  }
+  .glow-blue {
+    box-shadow:
+      0 0 20px hsla(var(--ring), 0.3),
+      0 0 56px hsla(var(--ring), 0.14);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 via-violet-500 to-cyan-500 bg-clip-text text-transparent;
+  }
+  .premium-surface {
+    background: linear-gradient(145deg, hsla(var(--surface), 0.96), hsla(var(--surface-muted), 0.82));
+    border: 1px solid hsla(var(--border), 0.78);
+    box-shadow:
+      0 18px 36px -24px hsla(var(--shadow-color), 0.28),
+      0 10px 24px -22px rgba(15, 23, 42, 0.35);
+  }
+  .marketing-bg-glow {
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -15%, rgba(59, 130, 246, 0.22), transparent 70%),
+      radial-gradient(ellipse 65% 45% at 95% 5%, rgba(168, 85, 247, 0.16), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 2% 90%, rgba(14, 165, 233, 0.14), transparent 72%);
+  }
+  .auth-shell {
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 5%, rgba(59, 130, 246, 0.18), transparent 72%),
+      radial-gradient(ellipse 55% 45% at 95% 0%, rgba(168, 85, 247, 0.14), transparent 74%);
+  }
+}
+
+@layer base {
+  html:not(.dark) .text-white {
+    color: rgb(15 23 42) !important;
+  }
+
+  html:not(.dark) .text-zinc-400 {
+    color: rgb(71 85 105) !important;
+  }
+
+  html:not(.dark) .text-zinc-500,
+  html:not(.dark) .text-zinc-600 {
+    color: rgb(100 116 139) !important;
+  }
+
+  html:not(.dark) [class*="bg-zinc-950"],
+  html:not(.dark) [class*="bg-zinc-900"] {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+  }
+
+  html:not(.dark) [class*="border-white/"] {
+    border-color: rgba(148, 163, 184, 0.28) !important;
+  }
+}
