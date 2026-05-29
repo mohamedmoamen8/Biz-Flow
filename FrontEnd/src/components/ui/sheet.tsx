@@ -22,16 +22,23 @@ const SheetOverlay = React.forwardRef<
 ));
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
+type SheetContentProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+  side?: "left" | "right";
+};
+
 const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  SheetContentProps
+>(({ className, children, side = "right", ...props }, ref) => (
   <SheetPortal>
     <SheetOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex h-full w-3/4 max-w-sm flex-col gap-4 border-l border-white/10 bg-zinc-950/95 p-6 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in sm:max-w-sm",
+        "fixed inset-y-0 z-50 flex h-full w-[min(100%,20rem)] max-w-sm flex-col gap-4 bg-zinc-950/95 p-6 shadow-2xl backdrop-blur-xl data-[state=open]:animate-in",
+        side === "left"
+          ? "left-0 border-r border-white/10"
+          : "right-0 border-l border-white/10",
         className
       )}
       {...props}

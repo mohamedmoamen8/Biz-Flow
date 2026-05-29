@@ -66,109 +66,35 @@ export function Landing() {
   const list = ar ? features.ar : features.en;
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const navGhost =
+    "shrink-0 text-white/90 hover:bg-white/10 hover:text-white dark:text-white/90 dark:hover:bg-white/10";
+  const navSecondary =
+    "shrink-0 border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 dark:border-white/20 dark:bg-white/10";
+
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-hidden">
       <div className="marketing-bg-glow pointer-events-none absolute inset-0" />
       <AnimatedBusinessShapes className="opacity-90" />
 
-      <motion.header
-        className="relative z-10 mx-auto max-w-6xl px-3 sm:px-4 md:px-6"
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-      >
-        <div className="flex items-center justify-between gap-2 py-4 sm:py-6">
-          <Link
-            to="/"
-            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-          >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 glow-blue">
-              <Sparkles className="h-[1.15rem] w-[1.15rem] text-white drop-shadow-sm" aria-hidden />
-            </div>
-            <span className="truncate text-base font-semibold tracking-tight text-slate-900 dark:text-white sm:text-lg">
-              BIZFLOW
-            </span>
-          </Link>
-
-          <nav
-            className="hidden min-w-0 items-center gap-2 md:flex lg:gap-3"
-            aria-label={ar ? "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a" : "Primary"}
-          >
-            <LocaleThemeControls marketing />
-            <Button variant="ghost" asChild className="shrink-0">
-              <Link to="/login">{ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}</Link>
-            </Button>
-            <Button variant="secondary" asChild className="shrink-0">
-              <Link to="/register">{ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}</Link>
-            </Button>
-            <Button asChild className="shrink-0">
-              <Link to="/wizard">
-                {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
-              </Link>
-            </Button>
-          </nav>
-
-          <div className="flex md:hidden">
-            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  className="h-9 w-9 shrink-0 rounded-full border-slate-200/90 bg-white/90 text-slate-800 shadow-sm backdrop-blur-md dark:border-white/20 dark:bg-black/40 dark:text-white"
-                  aria-label={ar ? "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "Open menu"}
-                >
-                  <Menu className="h-5 w-5" aria-hidden />
-                </Button>
-              </SheetTrigger>
-              <SheetContent className="w-[min(100%,20rem)] border-slate-200/80 bg-white/98 text-slate-900 dark:border-white/10 dark:bg-zinc-950/98 dark:text-white">
-                <nav className="mt-6 flex flex-col gap-5" aria-label={ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "Menu"}>
-                  <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-zinc-500">
-                      {t("toggle.language")}
-                    </p>
-                    <LocaleThemeControls marketing expand />
-                  </div>
-                  <Separator className="bg-slate-200/90 dark:bg-white/10" />
-                  <div className="flex flex-col gap-2">
-                    <Button variant="outline" asChild className="h-11 w-full justify-center border-slate-200 dark:border-white/15">
-                      <Link to="/login" onClick={() => setMenuOpen(false)}>
-                        {ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}
-                      </Link>
-                    </Button>
-                    <Button variant="secondary" asChild className="h-11 w-full justify-center">
-                      <Link to="/register" onClick={() => setMenuOpen(false)}>
-                        {ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}
-                      </Link>
-                    </Button>
-                    <Button asChild className="h-11 w-full justify-center">
-                      <Link to="/wizard" onClick={() => setMenuOpen(false)}>
-                        {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
-                      </Link>
-                    </Button>
-                  </div>
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </div>
-      </motion.header>
-
-      <section className="relative z-10 pb-12 md:pb-16">
-        <BusinessImageSlider
-          variant="wide"
-          overlay={
-            <motion.div
-              className="text-center"
-              variants={fadeUpContainer}
-              initial="hidden"
-              animate="show"
-            >
-              <motion.p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-blue-200/95 drop-shadow-md" variants={fadeUpItem}>
+      <section className="relative z-10 pb-10 sm:pb-12 md:pb-16">
+        <div className="relative">
+          <BusinessImageSlider
+            variant="wide"
+            overlay={
+              <motion.div
+                className="text-center px-1"
+                variants={fadeUpContainer}
+                initial="hidden"
+                animate="show"
+              >
+              <motion.p
+                className="mb-3 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-blue-200/95 drop-shadow-md sm:mb-4 sm:text-sm sm:tracking-[0.2em]"
+                variants={fadeUpItem}
+              >
                 {t("landing.subtitle")}
               </motion.p>
               <motion.h1
-                className="mx-auto max-w-4xl text-4xl font-semibold leading-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)] md:text-5xl lg:text-6xl"
+                className="mx-auto max-w-4xl text-[1.65rem] font-semibold leading-snug text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)] sm:text-4xl sm:leading-tight md:text-5xl lg:text-6xl"
                 variants={fadeUpItem}
               >
                 {ar ? (
@@ -180,27 +106,124 @@ export function Landing() {
                 )}
               </motion.h1>
               <motion.p
-                className="mx-auto mt-6 max-w-2xl text-lg text-zinc-100/90 drop-shadow-md md:text-xl"
+                className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-100/90 drop-shadow-md sm:mt-6 sm:text-lg md:text-xl"
                 variants={fadeUpItem}
               >
                 {ar
                   ? "\u062d\u062f\u062f \u0646\u0648\u0639 \u0627\u0644\u0646\u0634\u0627\u0637 \u0648\u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 \u0631\u0624\u064a\u0629 \u0648\u0627\u0636\u062d\u0629 \u0641\u064a \u062f\u0642\u0627\u0626\u0642."
                   : "Pick a category, drop a location, and get market reality in minutes."}
               </motion.p>
-              <motion.div className="mt-10 flex flex-wrap items-center justify-center gap-4" variants={fadeUpItem}>
-                <Button size="lg" asChild className="glow-blue shadow-lg shadow-blue-900/30">
+              <motion.div
+                className="mt-6 flex w-full max-w-sm flex-col gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4"
+                variants={fadeUpItem}
+              >
+                <Button size="lg" asChild className="glow-blue w-full shadow-lg shadow-blue-900/30 sm:w-auto">
                   <Link to="/wizard">
                     {ar ? "\u062a\u0634\u063a\u064a\u0644 \u0645\u0639\u0627\u0644\u062c \u0627\u0644\u0623\u0639\u0645\u0627\u0644" : "Launch Business Wizard"}{" "}
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="secondary" asChild className="border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/15">
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  asChild
+                  className="w-full border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/15 sm:w-auto"
+                >
                   <Link to="/chat">{ar ? "\u0627\u0633\u0623\u0644 \u0627\u0644\u0645\u0633\u0627\u0639\u062f" : "Ask the AI assistant"}</Link>
                 </Button>
               </motion.div>
             </motion.div>
           }
-        />
+          />
+
+          <motion.header
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 pt-[max(0.75rem,env(safe-area-inset-top))]"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          >
+            <div className="pointer-events-auto mx-auto max-w-6xl px-3 sm:px-4 lg:px-6">
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/40 px-2 py-2 shadow-lg backdrop-blur-xl sm:gap-3 sm:px-3 sm:py-2.5 lg:border-transparent lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none lg:backdrop-blur-none">
+                <Link
+                  to="/"
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                >
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 glow-blue sm:h-9 sm:w-9">
+                    <Sparkles className="h-4 w-4 text-white sm:h-[1.15rem] sm:w-[1.15rem]" aria-hidden />
+                  </div>
+                  <span className="truncate text-sm font-semibold tracking-tight text-white sm:text-lg">
+                    BIZFLOW
+                  </span>
+                </Link>
+
+                <nav
+                  className="hidden min-w-0 items-center gap-2 lg:flex lg:gap-3"
+                  aria-label={ar ? "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a" : "Primary"}
+                >
+                  <LocaleThemeControls marketing />
+                  <Button variant="ghost" asChild className={navGhost}>
+                    <Link to="/login">{ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}</Link>
+                  </Button>
+                  <Button variant="secondary" asChild className={navSecondary}>
+                    <Link to="/register">{ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}</Link>
+                  </Button>
+                  <Button asChild className="shrink-0">
+                    <Link to="/wizard">
+                      {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
+                    </Link>
+                  </Button>
+                </nav>
+
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+                  <LocaleThemeControls marketing dense className="hidden min-[400px]:flex" />
+                  <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+                    <SheetTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="icon"
+                        className="h-9 w-9 shrink-0 rounded-full border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
+                        aria-label={ar ? "\u0641\u062a\u062d \u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "Open menu"}
+                        aria-expanded={menuOpen}
+                      >
+                        <Menu className="h-5 w-5" aria-hidden />
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side={ar ? "left" : "right"} className="border-white/10 text-white">
+                      <p className="pr-10 text-lg font-semibold">BIZFLOW</p>
+                      <nav className="mt-6 flex flex-col gap-5" aria-label={ar ? "\u0627\u0644\u0642\u0627\u0626\u0645\u0629" : "Menu"}>
+                        <div className="lg:hidden">
+                          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                            {t("toggle.language")}
+                          </p>
+                          <LocaleThemeControls marketing expand />
+                        </div>
+                        <Separator className="bg-white/10" />
+                        <div className="flex flex-col gap-2">
+                          <Button variant="outline" asChild className="h-11 w-full justify-center border-white/15 bg-transparent text-white hover:bg-white/10">
+                            <Link to="/login" onClick={() => setMenuOpen(false)}>
+                              {ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}
+                            </Link>
+                          </Button>
+                          <Button variant="secondary" asChild className="h-11 w-full justify-center">
+                            <Link to="/register" onClick={() => setMenuOpen(false)}>
+                              {ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}
+                            </Link>
+                          </Button>
+                          <Button asChild className="h-11 w-full justify-center">
+                            <Link to="/wizard" onClick={() => setMenuOpen(false)}>
+                              {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
+                            </Link>
+                          </Button>
+                        </div>
+                      </nav>
+                    </SheetContent>
+                  </Sheet>
+                </div>
+              </div>
+            </div>
+          </motion.header>
+        </div>
       </section>
 
       <section className="relative z-10 mx-auto max-w-6xl px-4 pb-16">
