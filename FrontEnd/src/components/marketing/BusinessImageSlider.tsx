@@ -139,7 +139,7 @@ export function BusinessImageSlider({
   const heightClass = compact
     ? "h-52"
     : variant === "wide"
-      ? "min-h-[min(92vh,720px)] h-[min(92vh,720px)] sm:min-h-0 sm:h-64 md:h-[min(55vh,420px)] lg:h-[min(70vh,520px)]"
+      ? "h-[min(88vh,640px)] sm:h-64 md:h-[min(55vh,420px)] lg:h-[min(70vh,520px)]"
       : "h-72 md:h-80";
 
   const slideCard = (
@@ -215,7 +215,7 @@ export function BusinessImageSlider({
               className="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-b from-slate-950/90 via-slate-950/55 to-slate-950/75"
               aria-hidden
             />
-            <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 pb-24 pt-[5.5rem] sm:px-6 sm:pb-32 sm:pt-20 md:pb-36 md:pt-24 lg:px-10">
+            <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 pb-24 pt-[5.25rem] sm:px-6 sm:pb-32 md:pb-36 md:pt-16 lg:px-10">
               <div className="pointer-events-auto w-full max-w-6xl">{overlay}</div>
             </div>
           </>

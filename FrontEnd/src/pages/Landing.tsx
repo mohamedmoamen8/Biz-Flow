@@ -66,15 +66,50 @@ export function Landing() {
   const list = ar ? features.ar : features.en;
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navGhost =
-    "shrink-0 text-white/90 hover:bg-white/10 hover:text-white dark:text-white/90 dark:hover:bg-white/10";
-  const navSecondary =
-    "shrink-0 border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 dark:border-white/20 dark:bg-white/10";
-
   return (
     <div className="relative overflow-x-hidden">
       <div className="marketing-bg-glow pointer-events-none absolute inset-0" />
       <AnimatedBusinessShapes className="opacity-90" />
+
+      {/* Desktop / tablet: original navbar above the hero */}
+      <motion.header
+        className="relative z-10 mx-auto hidden max-w-6xl px-3 sm:px-4 md:block md:px-6"
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+      >
+        <div className="flex items-center justify-between gap-2 py-4 sm:py-6">
+          <Link
+            to="/"
+            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 glow-blue">
+              <Sparkles className="h-[1.15rem] w-[1.15rem] text-white drop-shadow-sm" aria-hidden />
+            </div>
+            <span className="truncate text-base font-semibold tracking-tight text-slate-900 dark:text-white sm:text-lg">
+              BIZFLOW
+            </span>
+          </Link>
+
+          <nav
+            className="flex min-w-0 items-center gap-2 lg:gap-3"
+            aria-label={ar ? "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a" : "Primary"}
+          >
+            <LocaleThemeControls marketing />
+            <Button variant="ghost" asChild className="shrink-0">
+              <Link to="/login">{ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}</Link>
+            </Button>
+            <Button variant="secondary" asChild className="shrink-0">
+              <Link to="/register">{ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}</Link>
+            </Button>
+            <Button asChild className="shrink-0">
+              <Link to="/wizard">
+                {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
+              </Link>
+            </Button>
+          </nav>
+        </div>
+      </motion.header>
 
       <section className="relative z-10 pb-10 sm:pb-12 md:pb-16">
         <div className="relative">
@@ -136,46 +171,28 @@ export function Landing() {
           }
           />
 
+          {/* Mobile only: compact bar on top of the hero */}
           <motion.header
-            className="pointer-events-none absolute inset-x-0 top-0 z-30 pt-[max(0.75rem,env(safe-area-inset-top))]"
+            className="pointer-events-none absolute inset-x-0 top-0 z-30 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
           >
-            <div className="pointer-events-auto mx-auto max-w-6xl px-3 sm:px-4 lg:px-6">
-              <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/40 px-2 py-2 shadow-lg backdrop-blur-xl sm:gap-3 sm:px-3 sm:py-2.5 lg:border-transparent lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none lg:backdrop-blur-none">
+            <div className="pointer-events-auto mx-auto max-w-6xl px-3">
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/45 px-2 py-2 shadow-lg backdrop-blur-xl">
                 <Link
                   to="/"
-                  className="flex min-w-0 flex-1 items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 glow-blue sm:h-9 sm:w-9">
-                    <Sparkles className="h-4 w-4 text-white sm:h-[1.15rem] sm:w-[1.15rem]" aria-hidden />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 glow-blue">
+                    <Sparkles className="h-4 w-4 text-white" aria-hidden />
                   </div>
-                  <span className="truncate text-sm font-semibold tracking-tight text-white sm:text-lg">
+                  <span className="truncate text-sm font-semibold tracking-tight text-white">
                     BIZFLOW
                   </span>
                 </Link>
 
-                <nav
-                  className="hidden min-w-0 items-center gap-2 lg:flex lg:gap-3"
-                  aria-label={ar ? "\u0627\u0644\u062a\u0646\u0642\u0644 \u0627\u0644\u0631\u0626\u064a\u0633\u064a" : "Primary"}
-                >
-                  <LocaleThemeControls marketing />
-                  <Button variant="ghost" asChild className={navGhost}>
-                    <Link to="/login">{ar ? "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644" : "Log in"}</Link>
-                  </Button>
-                  <Button variant="secondary" asChild className={navSecondary}>
-                    <Link to="/register">{ar ? "\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628" : "Register"}</Link>
-                  </Button>
-                  <Button asChild className="shrink-0">
-                    <Link to="/wizard">
-                      {ar ? "\u0627\u0628\u062f\u0623 \u0627\u0644\u0645\u0639\u0627\u0644\u062c" : "Start wizard"}
-                    </Link>
-                  </Button>
-                </nav>
-
-                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-                  <LocaleThemeControls marketing dense className="hidden min-[400px]:flex" />
+                <div className="flex shrink-0 items-center gap-1.5">
                   <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
                     <SheetTrigger asChild>
                       <Button
